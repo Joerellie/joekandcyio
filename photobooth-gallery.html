@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri 🌸💖</title>
+    <meta name="description"
+        content="Album Bersama - Lihat semua foto photobooth manis yang diambil oleh Joek dan Cyio.">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>">
+
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Sacramento&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS Links -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="photobooth.css">
+
+    <!-- Gallery Specific Styles -->
+    <style>
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+            justify-content: center;
+        }
+
+        .gallery-card {
+            background: #FFFFFF;
+            border-radius: 8px;
+            padding: 15px 15px 25px 15px;
+            box-shadow: 0 10px 25px rgba(74, 46, 53, 0.1);
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform: rotate(var(--rot-degree, 0deg));
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-8px) scale(1.03) rotate(0deg);
+            box-shadow: 0 20px 40px rgba(255, 107, 139, 0.25);
+            z-index: 10;
+        }
+
+        .gallery-card-img-wrapper {
+            width: 100%;
+            aspect-ratio: 1 / 3;
+            /* vertical photobooth strip look */
+            background: #F9F9F9;
+            overflow: hidden;
+            border-radius: 4px;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 15px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-card-meta {
+            text-align: center;
+            width: 100%;
+        }
+
+        .gallery-card-author {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .gallery-card-date {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .gallery-card-caption {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.15rem;
+            color: var(--primary-rose);
+            font-weight: 600;
+            line-height: 1.3;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
+            padding: 0 5px;
+        }
+
+        /* Local Demo Mode Badge overlay on Card */
+        .local-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(243, 156, 18, 0.85);
+            color: #FFF;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            z-index: 2;
+        }
+
+        /* Loader & Empty states */
+        .gallery-status-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .gallery-loader {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--primary-rose-light);
+            border-top: 4px solid var(--primary-rose);
+            border-radius: 50%;
+            animation: spinLoader 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spinLoader {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .gallery-empty-heart {
+            font-size: 4rem;
+            color: rgba(255, 107, 139, 0.2);
+            animation: breatheEmpty 2s ease-in-out infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes breatheEmpty {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+        }
+
+        .status-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .status-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            max-width: 400px;
+        }
+
+        /* LIGHTBOX MODAL OVERRIDES FOR POLAROID PREVIEW */
+        .lightbox-modal-content {
+            max-width: 360px;
+            width: 100%;
+            background: #FFF;
+            border-radius: 12px;
+            padding: 15px 15px 25px 15px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: zoomInModal 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.15) forwards;
+            position: relative;
+        }
+
+        .lightbox-img-wrapper {
+            width: 100%;
+            aspect-ratio: 1 / 3;
+            overflow-y: auto;
+            max-height: 520px;
+            border-radius: 4px;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            margin-bottom: 15px;
+        }
+
+        /* Custom Scrollbar for Lightbox wrapper */
+        .lightbox-img-wrapper::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .lightbox-img-wrapper::-webkit-scrollbar-thumb {
+            background: var(--primary-rose-light);
+            border-radius: 10px;
+        }
+
+        .lightbox-img-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .lightbox-meta-box {
+            text-align: center;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .lightbox-caption-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            color: var(--primary-rose-hover);
+            font-weight: 700;
+            margin-top: 5px;
+            line-height: 1.4;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, var(--primary-rose), #FF4B72);
+            color: #FFF;
+            font-weight: 600;
+            font-size: 0.88rem;
+            padding: 10px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(255, 75, 114, 0.25);
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 75, 114, 0.4);
+            background: linear-gradient(135deg, var(--primary-rose-hover), #FF3366);
+        }
+
+        /* Lightbox Close button */
+        .close-btn {
+            position: absolute;
+            top: -45px;
+            right: 0px;
+            background: none;
+            border: none;
+            color: #FFF;
+            font-size: 2.2rem;
+            cursor: pointer;
+            transition: var(--transition-quick);
+        }
+
+        .close-btn:hover {
+            transform: scale(1.1) rotate(90deg);
+            color: var(--primary-rose);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Floating Hearts Background -->
+    <div id="hearts-container" class="hearts-background"></div>
+
+    <div class="photobooth-main-content">
+        <div class="photobooth-content-wrapper">
+
+            <!-- HEADER -->
+            <header class="photobooth-header">
+                <div class="header-back-buttons">
+                    <a href="index.html" class="back-home-btn">
+                        <span class="back-icon">←</span> Beranda
+                    </a>
+                    <a href="photobooth.html" class="back-home-btn">
+                        <span class="back-icon">📸</span> Ambil Foto
+                    </a>
+                </div>
+                <h2 class="photobooth-subtitle-text">Shared Love Album</h2>
+                <h1 class="photobooth-main-title">Galeri🌸</h1>
+                <p class="photobooth-instruction-text">
+                    Di sini tersimpan semua hasil jepretan photobooth kita berdua. Tekan foto untuk memperbesar atau
+                    mengunduhnya!
+                </p>
+            </header>
+
+            <!-- Server Connection Mode Indicator Badge -->
+            <div class="connection-badge-container">
+                <div id="connectionBadge" class="connection-badge offline-mode">
+                    <span class="badge-icon">⚠️</span>
+                    <span id="connectionBadgeText">Memuat status server...</span>
+                </div>
+            </div>
+
+            <!-- GALLERY WORKSPACE -->
+            <div class="step-card active" style="min-height: 400px; padding: 25px;">
+                <!-- Loading State -->
+                <div id="galleryLoader" class="gallery-status-container">
+                    <div class="gallery-loader"></div>
+                    <h4 class="status-title">Membuka Album Kenangan...</h4>
+                    <p class="status-desc">Sedang mengambil foto photobooth dari server.</p>
+                </div>
+
+                <!-- Empty State -->
+                <div id="galleryEmpty" class="gallery-status-container" style="display: none;">
+                    <div class="gallery-empty-heart">💝</div>
+                    <h4 class="status-title">Album Masih Kosong</h4>
+                    <p class="status-desc">Belum ada foto yang tersimpan. Yuk, ambil foto lucumu di LDR Photobooth
+                        sekarang!</p>
+                    <a href="photobooth.html" class="action-btn" style="margin-top: 20px; text-decoration: none;">Ambil
+                        Foto Pertama 📸</a>
+                </div>
+
+                <!-- Main Grid -->
+                <div id="galleryGrid" class="gallery-grid" style="display: none;">
+                    <!-- Dynamically populated via JS -->
+                </div>
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="photobooth-footer">
+                <p>Handcrafted with love for Cyio • 2026</p>
+                <div class="photobooth-heart-pulse">❤️</div>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- PREMIUM LIGHTBOX POPUP MODAL -->
+    <div id="galleryLightbox" class="success-modal-overlay" aria-hidden="true" role="dialog">
+        <div class="lightbox-modal-content">
+            <button class="close-btn" id="btnCloseLightbox" aria-label="Tutup Detail">&times;</button>
+
+            <!-- Picture container -->
+            <div class="lightbox-img-wrapper">
+                <img id="lightboxImage" src="" alt="Photobooth Strip Zoomed">
+            </div>
+
+            <!-- Meta details under print layout -->
+            <div class="lightbox-meta-box">
+                <span class="gallery-card-author" id="lightboxAuthor" style="font-size: 1rem;"></span>
+                <span class="gallery-card-date" id="lightboxDate" style="font-size: 0.8rem;"></span>
+                <p class="lightbox-caption-text" id="lightboxCaption"></p>
+            </div>
+
+            <!-- Action buttons -->
+            <a href="" id="btnDownloadImage" download="photobooth_cinta_ldr.png" class="download-btn">Unduh Strip Foto
+                📥</a>
+        </div>
+    </div>
+
+    <!-- JS Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const API_URL = 'photobooth-api.php';
+            let isServerOnline = false;
+
+            // DOM elements
+            const connectionBadge = document.getElementById('connectionBadge');
+            const connectionBadgeText = document.getElementById('connectionBadgeText');
+            const galleryLoader = document.getElementById('galleryLoader');
+            const galleryEmpty = document.getElementById('galleryEmpty');
+            const galleryGrid = document.getElementById('galleryGrid');
+
+            // Lightbox Elements
+            const lightbox = document.getElementById('galleryLightbox');
+            const lightboxImage = document.getElementById('lightboxImage');
+            const lightboxAuthor = document.getElementById('lightboxAuthor');
+            const lightboxDate = document.getElementById('lightboxDate');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            const btnDownloadImage = document.getElementById('btnDownloadImage');
+            const btnCloseLightbox = document.getElementById('btnCloseLightbox');
+
+            // Start loading process
+            initializeGallery();
+            initializeFloatingHearts();
+
+            async function initializeGallery() {
+                let serverPhotos = [];
+
+                // 1. Ping server API
+                try {
+                    const response = await fetch(API_URL, { method: 'GET' });
+                    if (response.ok) {
+                        const result = await response.json();
+                        isServerOnline = result.success;
+                        if (isServerOnline) {
+                            serverPhotos = result.data || [];
+                            connectionBadge.className = 'connection-badge online-mode';
+                            connectionBadgeText.textContent = 'Terhubung ke Server LDR (XAMPP)';
+                        } else {
+                            setDemoBadge();
+                        }
+                    } else {
+                        setDemoBadge();
+                    }
+                } catch (error) {
+                    console.warn('API unavailable. Reading localStorage only.', error);
+                    setDemoBadge();
+                }
+
+                // 2. Load LocalStorage fallbacks
+                const localPhotos = JSON.parse(localStorage.getItem('ldr_pb_local_gallery')) || [];
+
+                // 3. Merge & Sort by timestamp descending (newest first)
+                const allPhotos = [...localPhotos, ...serverPhotos];
+                allPhotos.sort((a, b) => b.timestamp - a.timestamp);
+
+                // 4. Render Layout
+                galleryLoader.style.display = 'none';
+
+                if (allPhotos.length === 0) {
+                    galleryEmpty.style.display = 'flex';
+                    galleryGrid.style.display = 'none';
+                } else {
+                    galleryEmpty.style.display = 'none';
+                    galleryGrid.style.display = 'grid';
+                    renderGrid(allPhotos);
+                }
+            }
+
+            function setDemoBadge() {
+                isServerOnline = false;
+                connectionBadge.className = 'connection-badge offline-mode';
+                connectionBadgeText.textContent = 'Mode Demo (Lokal) - Menampilkan Database Browser';
+            }
+
+            function renderGrid(photos) {
+                galleryGrid.innerHTML = '';
+
+                photos.forEach((photo) => {
+                    // Create card element
+                    const card = document.createElement('div');
+                    card.className = 'gallery-card';
+
+                    // Add slight rotation to each card to simulate polaroid pile on a board
+                    const randomRotation = (Math.random() * 4 - 2).toFixed(1); // between -2 and +2 degrees
+                    card.style.setProperty('--rot-degree', `${randomRotation}deg`);
+
+                    // Local indicator if stored in browser
+                    const isLocalIndicator = photo.isLocalFallback ? `<span class="local-badge">Lokal</span>` : '';
+
+                    const authorLabel = photo.author === 'Joek' ? 'Joek 🤵' : 'Cyio 💖';
+                    const displayCaption = photo.caption ? `“${photo.caption}”` : '❤️';
+
+                    card.innerHTML = `
+                        ${isLocalIndicator}
+                        <div class="gallery-card-img-wrapper">
+                            <img src="${photo.filename}" alt="Strip Photobooth ${photo.author}" loading="lazy">
+                        </div>
+                        <div class="gallery-card-meta">
+                            <span class="gallery-card-author">${authorLabel}</span>
+                            <span class="gallery-card-date">${photo.date}</span>
+                            <p class="gallery-card-caption">${displayCaption}</p>
+                        </div>
+                    `;
+
+                    // Handle open zoom lightbox on click
+                    card.addEventListener('click', () => openLightbox(photo));
+
+                    galleryGrid.appendChild(card);
+                });
+            }
+
+            // Lightbox handlers
+            function openLightbox(photo) {
+                lightboxImage.src = photo.filename;
+
+                const authorLabel = photo.author === 'Joek' ? 'Diambil oleh Joek 🤵' : 'Diambil oleh Cyio 💖';
+                lightboxAuthor.textContent = authorLabel;
+                lightboxDate.textContent = photo.date;
+                lightboxCaption.textContent = photo.caption ? `“${photo.caption}”` : '';
+
+                // Setup download button
+                btnDownloadImage.href = photo.filename;
+
+                // If it is a base64 local fallback, we download with date stamp
+                const timestampStr = new Date(photo.timestamp * 1000).toISOString().slice(0, 10);
+                btnDownloadImage.download = `photobooth_ldr_${photo.author}_${timestampStr}.png`;
+
+                lightbox.classList.add('active');
+            }
+
+            // Close lightbox
+            btnCloseLightbox.addEventListener('click', () => {
+                lightbox.classList.remove('active');
+            });
+
+            // Close on clicking overlay background
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    lightbox.classList.remove('active');
+                }
+            });
+
+            // ESC key to close lightbox
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                    lightbox.classList.remove('active');
+                }
+            });
+
+            // Float hearts routine
+            function initializeFloatingHearts() {
+                const container = document.getElementById('hearts-container');
+                if (!container) return;
+
+                setInterval(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '🌸';
+                    heart.style.position = 'absolute';
+                    heart.style.bottom = '-20px';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.fontSize = Math.random() * 12 + 10 + 'px';
+                    heart.style.opacity = Math.random() * 0.3 + 0.15;
+                    heart.style.pointerEvents = 'none';
+                    heart.style.transform = 'translateY(0)';
+
+                    const duration = Math.random() * 7 + 7;
+                    heart.style.transition = `transform ${duration}s linear, opacity ${duration}s ease`;
+                    container.appendChild(heart);
+
+                    requestAnimationFrame(() => {
+                        heart.style.transform = `translateY(-105vh) rotate(${Math.random() * 360}deg)`;
+                        heart.style.opacity = '0';
+                    });
+
+                    setTimeout(() => {
+                        heart.remove();
+                    }, duration * 1000);
+                }, 1500);
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LDR Photobooth Kita 📸💖</title>
+    <meta name="description" content="LDR Photobooth - Ambil 3 foto lucumu, pilih frame cantik, dan bagikan ke album bersama!">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📸</text></svg>">
+
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Sacramento&display=swap" rel="stylesheet">
+
+    <!-- CSS Links -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="photobooth.css">
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div id="hearts-container" class="hearts-background"></div>
+
+    <div class="photobooth-main-content">
+        <div class="photobooth-content-wrapper">
+
+            <!-- HEADER -->
+            <header class="photobooth-header">
+                <div class="header-back-buttons">
+                    <a href="index.html" class="back-home-btn" id="btnBackHome">
+                        <span class="back-icon">←</span> Beranda
+                    </a>
+                    <a href="photobooth-gallery.html" class="back-home-btn" id="btnGoGallery">
+                        <span class="back-icon">🌸</span> Galeri Bersama
+                    </a>
+                </div>
+                <h2 class="photobooth-subtitle-text">LDR Special Space</h2>
+                <h1 class="photobooth-main-title">Studio Foto Cinta 📸</h1>
+                <p class="photobooth-instruction-text">
+                    Ambil <strong>3 pose terbaikmu</strong> secara langsung, pilih frame lucu, lalu simpan ke album bersama agar pacarmu bisa lihat!
+                </p>
+            </header>
+
+            <!-- Server Connection Mode Indicator Badge -->
+            <div class="connection-badge-container">
+                <div id="connectionBadge" class="connection-badge offline-mode">
+                    <span class="badge-icon">⚠️</span>
+                    <span id="connectionBadgeText">Memuat status server...</span>
+                </div>
+            </div>
+
+            <!-- MAIN WORKSPACE -->
+            <div class="photobooth-workspace">
+
+                <!-- STEP 1: IDENTITY SELECTION -->
+                <div class="step-card active" id="stepIdentity">
+                    <h3 class="step-title">Siapa yang mau foto sekarang? ❤️</h3>
+                    <p class="step-desc">Pilih identitasmu agar pacarmu tahu siapa pemilik foto manis ini.</p>
+                    
+                    <div class="identity-selection-grid">
+                        <!-- Identity: Joek -->
+                        <button class="identity-card" id="identityJoek">
+                            <div class="identity-avatar avatar-joek">🤵</div>
+                            <span class="identity-name">Joek ❤️</span>
+                        </button>
+                        
+                        <!-- Identity: Cyio -->
+                        <button class="identity-card" id="identityCyio">
+                            <div class="identity-avatar avatar-cyio">👸</div>
+                            <span class="identity-name">Cyio 💖</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: CAMERA AND TAKE SEQUENCE -->
+                <div class="step-card" id="stepCamera">
+                    <div class="camera-layout">
+                        <!-- Left Side: Live Feed & Capture Status -->
+                        <div class="camera-preview-container">
+                            <!-- Live Camera Video -->
+                            <div class="video-wrapper">
+                                <video id="webcam" autoplay playsinline muted></video>
+                                
+                                <!-- Mirror Guide Canvas or Overlays -->
+                                <div id="countdownOverlay" class="countdown-overlay">3</div>
+                                <div id="flashOverlay" class="flash-overlay"></div>
+                                <div id="cameraStatusText" class="camera-status-text">Kamera belum aktif</div>
+                            </div>
+                            
+                            <!-- Capture Progress Dots -->
+                            <div class="take-progress-indicators">
+                                <div class="take-dot" id="takeDot1"><span>1</span></div>
+                                <div class="take-dot" id="takeDot2"><span>2</span></div>
+                                <div class="take-dot" id="takeDot3"><span>3</span></div>
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="camera-controls">
+                                <button class="action-btn" id="btnStartCapture">Mulai Take Foto (3x) 📸</button>
+                                <button class="secondary-action-btn" id="btnChangeIdentity">← Ganti Identitas</button>
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Real-time Snapshot Previews -->
+                        <div class="snapshot-sidebar">
+                            <h4 class="sidebar-title">Hasil Tangkapan 🎞️</h4>
+                            <div class="sidebar-snapshots">
+                                <div class="snap-box" id="snapBox1">
+                                    <div class="snap-placeholder">Foto 1</div>
+                                </div>
+                                <div class="snap-box" id="snapBox2">
+                                    <div class="snap-placeholder">Foto 2</div>
+                                </div>
+                                <div class="snap-box" id="snapBox3">
+                                    <div class="snap-placeholder">Foto 3</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 3: SELECT FRAME & GENERATE STRIP -->
+                <div class="step-card" id="stepFrameSelect">
+                    <h3 class="step-title">Pilih Frame Lucu & Tulis Caption ✨</h3>
+                    <p class="step-desc">Pilih tema frame yang paling cocok dengan posermu hari ini.</p>
+
+                    <div class="frame-layout-grid">
+                        
+                        <!-- Left Column: Live Canvas Render/Preview -->
+                        <div class="strip-preview-column">
+                            <div class="strip-preview-scroll-wrapper">
+                                <!-- Hidden raw canvas used for composition -->
+                                <canvas id="photoboothCanvas" width="400" height="1210" style="display: none;"></canvas>
+                                <!-- Interactive image tag showing canvas output -->
+                                <img id="stripOutputImage" class="strip-output-preview" src="" alt="Photobooth Strip Preview">
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Settings & Selection -->
+                        <div class="frame-settings-column">
+                            <!-- Frame Options Carousel -->
+                            <div class="settings-group">
+                                <label class="group-label">Pilih Desain Frame 🎨</label>
+                                <div class="frame-options-grid">
+                                    <!-- Frame 1: Sweet Pink Hearts -->
+                                    <button class="frame-card active" data-frame="hearts">
+                                        <div class="frame-thumb thumb-hearts">
+                                            <div class="mini-frame-photos">
+                                                <div class="mini-photo"></div>
+                                                <div class="mini-photo"></div>
+                                                <div class="mini-photo"></div>
+                                            </div>
+                                        </div>
+                                        <span class="frame-name">Pink Hearts 🌸</span>
+                                    </button>
+                                    
+                                    <!-- Frame 2: Retro Film Strip -->
+                                    <button class="frame-card" data-frame="retro">
+                                        <div class="frame-thumb thumb-retro">
+                                            <div class="mini-frame-photos">
+                                                <div class="mini-photo"></div>
+                                                <div class="mini-photo"></div>
+                                                <div class="mini-photo"></div>
+                                            </div>
+                                        </div>
+                                        <span class="frame-name">Retro Film 🎬</span>
+                                    </button>
+                                    
+                                    <!-- Frame 3: Cosmic Love -->
+                                    <button class="frame-card" data-frame="cosmic">
+                                        <div class="frame-thumb thumb-cosmic">
+                                            <div class="mini-frame-photos">
+                                                <div class="mini-photo"></div>
+                                                <div class="mini-photo"></div>
+                                                <div class="mini-photo"></div>
+                                            </div>
+                                        </div>
+                                        <span class="frame-name">Cosmic Love 🌌</span>
+                                    </button>
+                                    
+                                    <!-- Frame 4: Dino Cute Peach -->
+                                    <button class="frame-card" data-frame="dino">
+                                        <div class="frame-thumb thumb-dino">
+                                            <div class="mini-frame-photos">
+                                                <div class="mini-photo"></div>
+                                                <div class="mini-photo"></div>
+                                                <div class="mini-photo"></div>
+                                            </div>
+                                        </div>
+                                        <span class="frame-name">Dino Peach 🦖</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Caption Field -->
+                            <div class="settings-group">
+                                <label class="group-label" for="photoCaption">Tulis Pesan / Caption Manis ✍️</label>
+                                <textarea id="photoCaption" placeholder="Contoh: Kangen banget sama kamu sayang... Joek & Cyio forever ❤️" maxlength="150" class="caption-input"></textarea>
+                                <span class="char-count" id="charCount">0 / 150</span>
+                            </div>
+
+                            <!-- Final Actions -->
+                            <div class="frame-actions">
+                                <button class="action-btn save-btn" id="btnSaveToAlbum">
+                                    <span class="btn-icon">💝</span> Simpan ke Album Kita
+                                </button>
+                                <button class="secondary-action-btn retake-btn" id="btnRetake">
+                                    <span class="btn-icon">🔄</span> Foto Ulang
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="photobooth-footer">
+                <p>Handcrafted with love for Cyio • 2026</p>
+                <div class="photobooth-heart-pulse">❤️</div>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- SUCCESS POPUP MODAL -->
+    <div id="successModal" class="success-modal-overlay" aria-hidden="true" role="dialog">
+        <div class="success-modal-card">
+            <div class="success-heart-animation">💝</div>
+            <h3 class="modal-title">Berhasil Disimpan! 🎉</h3>
+            <p class="modal-desc" id="successModalMessage">Foto photobooth-mu sudah masuk ke dalam galeri album bersama. Sekarang pacarmu bisa melihat hasil posermu!</p>
+            
+            <div class="modal-buttons">
+                <a href="photobooth-gallery.html" class="modal-btn primary-btn">Lihat Galeri Bersama 🌸</a>
+                <button class="modal-btn secondary-btn" id="btnModalClose">Ambil Foto Baru 📸</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Scripts -->
+    <script src="photobooth.js"></script>
+</body>
+</html>

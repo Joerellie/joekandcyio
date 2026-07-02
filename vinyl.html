@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Album Kesayangan 💖</title>
+
+    <!-- Meta SEO & Aesthetics -->
+    <meta name="description" content="Klik Jarumnya yaa cantik 👀.">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💿</text></svg>">
+
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Sacramento&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS Links -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="vinyl.css">
+</head>
+
+<body>
+
+    <!-- Floating Aesthetic Hearts Background -->
+    <div id="hearts-container" class="hearts-background"></div>
+
+    <!-- AUDIO ELEMENT -->
+    <audio id="vinyl-audio" preload="auto"></audio>
+
+    <div class="vinyl-main-content">
+        <div class="vinyl-content-wrapper">
+
+            <!-- HEADER -->
+            <header class="vinyl-header">
+                <div class="header-back-buttons">
+                    <a href="index.html" class="back-home-btn">
+                        <span class="back-icon">←</span> Beranda
+                    </a>
+                    <a href="photobooth.html" class="back-home-btn">
+                        <span class="back-icon">📸</span> Photobooth
+                    </a>
+                </div>
+                <h2 class="vinyl-subtitle-text">Interactive Music Box</h2>
+                <h1 class="vinyl-main-title">Album kitaaaa 🌸</h1>
+                <p class="vinyl-instruction-text">
+                    <strong>klik jarum pemutar vinyl (tonearm)</strong> untuk mulai memutar musik!
+                </p>
+            </header>
+
+            <!-- VINYL ROOM LAYOUT -->
+            <div class="vinyl-room-grid">
+
+                <!-- ALBUMS JACKET SELECTOR GRID -->
+                <section class="vinyl-albums-section">
+                    <h3 class="section-title">Koleksi Album Kita 💫</h3>
+                    <div class="albums-grid" id="albumsGrid">
+
+                        <!-- Album 1 -->
+                        <div class="album-card active" data-index="0">
+                            <div class="album-jacket-wrapper">
+                                <img class="album-jacket-img" src="images/girlfriend.jpg"
+                                    alt="You're Gonna Live Forever in Me"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="jacket-fallback fallback-1">
+                                    <span>You're Gonna Live Forever in Me</span>
+                                </div>
+                                <div class="vinyl-disc-preview"></div>
+                            </div>
+                            <div class="album-card-details">
+                                <h4 class="album-card-title">You're Gonna Live Forever in Me</h4>
+                                <p class="album-card-artist">John Mayer</p>
+                            </div>
+                        </div>
+
+                        <!-- Album 2 -->
+                        <div class="album-card" data-index="1">
+                            <div class="album-jacket-wrapper">
+                                <img class="album-jacket-img" src="images/photo11.jpg" alt="You're Still The One"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="jacket-fallback fallback-2">
+                                    <span>You're Still The One</span>
+                                </div>
+                                <div class="vinyl-disc-preview"></div>
+                            </div>
+                            <div class="album-card-details">
+                                <h4 class="album-card-title">You’re Still The One</h4>
+                                <p class="album-card-artist">Shania Twain</p>
+                            </div>
+                        </div>
+
+                        <!-- Album 3 -->
+                        <div class="album-card" data-index="2">
+                            <div class="album-jacket-wrapper">
+                                <img class="album-jacket-img" src="images/photo5.jpg" alt="Helena"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="jacket-fallback fallback-3">
+                                    <span>Helena</span>
+                                </div>
+                                <div class="vinyl-disc-preview"></div>
+                            </div>
+                            <div class="album-card-details">
+                                <h4 class="album-card-title">Helena</h4>
+                                <p class="album-card-artist">My Chemical Romance</p>
+                            </div>
+                        </div>
+
+                        <!-- Album 4 -->
+                        <div class="album-card" data-index="3">
+                            <div class="album-jacket-wrapper">
+                                <img class="album-jacket-img" src="images/photo8.jpg" alt="Last Night On Earth"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="jacket-fallback fallback-4">
+                                    <span>Last Night On Earth</span>
+                                </div>
+                                <div class="vinyl-disc-preview"></div>
+                            </div>
+                            <div class="album-card-details">
+                                <h4 class="album-card-title">Last Night On Earth</h4>
+                                <p class="album-card-artist">Green Day</p>
+                            </div>
+                        </div>
+
+                        <!-- Album 5 -->
+                        <div class="album-card" data-index="4">
+                            <div class="album-jacket-wrapper">
+                                <img class="album-jacket-img" src="images/photo9.jpg" alt="All Of Me"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="jacket-fallback fallback-5">
+                                    <span>All Of Me</span>
+                                </div>
+                                <div class="vinyl-disc-preview"></div>
+                            </div>
+                            <div class="album-card-details">
+                                <h4 class="album-card-title">All Of Me</h4>
+                                <p class="album-card-artist">John Legend</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- RETRO TURNTABLE PLAYER SECTION -->
+                <section class="vinyl-player-section">
+                    <div class="turntable-container">
+
+                        <!-- Platter Base -->
+                        <div class="turntable-base">
+                            <div class="platter-ring-outer"></div>
+                            <div class="platter-ring-inner"></div>
+
+                            <!-- Turntable Platter (Spinning Part) -->
+                            <div class="turntable-platter" id="turntablePlatter">
+
+                                <!-- Sleve and Vinyl Display area -->
+                                <div class="sleeve-display-wrapper">
+
+                                    <!-- Vinyl Record (Slides out of sleeve, spins when needle drops) -->
+                                    <div class="vinyl-record" id="vinylRecord">
+                                        <!-- Vinyl Grooves Structure (radial gradients in CSS) -->
+                                        <div class="vinyl-groove-overlay"></div>
+
+                                        <!-- Record Label (Center) -->
+                                        <div class="vinyl-label">
+                                            <div class="label-art-wrapper">
+                                                <img id="vinylLabelArt" src="images/girlfriend.jpg" alt="Label Art"
+                                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                                <div id="vinylLabelFallback" class="label-fallback-icon">💝</div>
+                                            </div>
+                                            <div class="label-spindle-hole"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Album Sleeve -->
+                                    <div class="player-sleeve" id="playerSleeve">
+                                        <img id="sleeveCoverArt" src="images/girlfriend.jpg" alt="Sleeve Cover Art"
+                                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                        <div id="sleeveFallback" class="sleeve-fallback-container">
+                                            <span id="sleeveFallbackText">You're Gonna Live Forever in Me</span>
+                                        </div>
+                                        <div class="sleeve-shadow"></div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- TONEARM (THE NEEDLE CONTROLLER) -->
+                            <div class="tonearm-container" id="tonearmContainer"
+                                title="Klik jarum untuk memutar/menjeda lagu">
+                                <!-- Pivot Point / Base of Tonearm -->
+                                <div class="tonearm-pivot">
+                                    <div class="pivot-glow"></div>
+                                    <div class="pivot-cap"></div>
+                                </div>
+                                <!-- Swingable Tonearm Body -->
+                                <div class="tonearm-body" id="tonearmBody">
+                                    <!-- Metallic Arm Rod -->
+                                    <div class="tonearm-rod"></div>
+                                    <!-- Cartridge & Needle Head -->
+                                    <div class="tonearm-headshell">
+                                        <div class="needle-cartridge"></div>
+                                        <!-- Little indicator bulb -->
+                                        <div class="needle-tip-glow" id="needleTipGlow"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Control/Status Plate (Retro styling details) -->
+                            <div class="retro-control-panel">
+                                <div class="retro-brand">RETRO-ROMANTIC-3000</div>
+                                <div class="status-indicator">
+                                    <span class="status-label">STATUS:</span>
+                                    <span class="status-value" id="statusValue">OFF</span>
+                                    <span class="status-led" id="statusLed"></span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Track Info Board (Under Turntable) -->
+                        <div class="turntable-info-card">
+                            <div class="now-playing-title">NOW PLAYING</div>
+                            <div class="vinyl-track-info">
+                                <h3 id="playerTrackName">You're Gonna Live Forever in Me</h3>
+                                <p id="playerTrackArtist">John Mayer</p>
+                            </div>
+
+                            <!-- Progress Bar -->
+                            <div class="vinyl-progress-container">
+                                <span class="vinyl-time" id="vinylCurrentTime">0:00</span>
+                                <div class="vinyl-progress-bg" id="vinylProgressBg">
+                                    <div class="vinyl-progress-fill" id="vinylProgressFill"></div>
+                                </div>
+                                <span class="vinyl-time" id="vinylTotalDuration">3:09</span>
+                            </div>
+
+                            <!-- Hint Box -->
+                            <div class="vinyl-hint-box">
+                                <span class="heart-pulse-icon">💖</span>
+                                <span id="vinylInteractionHint">Geser atau klik jarum pemutar ke arah piringan hitam
+                                    untuk mulai memutar lagu </span>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="vinyl-footer">
+                <p>Handcrafted with love for Cyio • 2026</p>
+                <div class="vinyl-heart-pulse">❤️</div>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- JS Links -->
+    <script src="vinyl.js"></script>
+</body>
+
+</html>
